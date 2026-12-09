@@ -99,7 +99,7 @@ function login_history_menu() {
     'title' => 'Login history',
     'description' => 'Shows previous login information for site users. Useful for troubleshooting and monitoring.',
     'page callback' => 'login_history_report_callback',
-    'access arguments' => array('administer users'),
+    'access arguments' => array('view all login histories'),
     'file' => 'includes/login_history.pages.inc',
   );
   $items['user/%user/login-history'] = array(
@@ -125,6 +125,7 @@ function login_history_permission() {
     ),
     'view all login histories' => array(
       'title' => t('View all login histories'),
+      'restrict access' => TRUE,
     ));
 }
 
