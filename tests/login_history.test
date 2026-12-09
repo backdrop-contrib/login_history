@@ -144,6 +144,19 @@ class LoginHistoryTestCase extends BackdropWebTestCase {
   }
 
   /**
+   * Tests access to the admin pages.
+   */
+  public function testAdminPagesAccess() {
+    $this->backdropLogin($this->web_user);
+    $this->backdropGet('admin/reports/login-history');
+    $this->assertResponse(403, 'Web user is denied access to the full report.');
+    $this->backdropLogout();
+    $this->backdropLogin($this->admin_user);
+    $this->backdropGet('admin/reports/login-history');
+    $this->assertRaw('<td>' . $this->web_user->name . '</td>', t("Find web user's username in a cell of the report."));
+  }
+
+  /**
    * Screws up stored device ID values so new logins will trigger an email.
    */
   private function loginHistoryRuinDeviceIdHistory() {
